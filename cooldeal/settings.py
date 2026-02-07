@@ -55,6 +55,7 @@ except ImportError:
 INSTALLED_APPS = [
     # "admin_interface",
     # "colorfield",
+    
     'django_daisy',
     'django.contrib.admin',
     'django.contrib.humanize',
@@ -84,7 +85,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    # "whitenoise.middleware.WhiteNoiseMiddleware",  # ✅ Commenter pour tests
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',

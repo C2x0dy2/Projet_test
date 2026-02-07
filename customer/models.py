@@ -1,12 +1,16 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
-from cinetpay_sdk.s_d_k import Cinetpay
 from shop import models as Produit
 from django.utils.timezone import now
 from datetime import timedelta
 from cities_light.models import City
 
+# ✅ Import optionnel de Cinetpay
+try:
+    from cinetpay_sdk.s_d_k import Cinetpay
+except ImportError:
+    Cinetpay = None
 
 # Create your models here.
 class Customer(models.Model):
@@ -166,7 +170,7 @@ class ProduitPanier(models.Model):
             return self.produit.prix_promotionnel * self.quantite
         else:
             return self.produit.prix * self.quantite
-        
+
 
 
 

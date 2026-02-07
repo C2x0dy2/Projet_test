@@ -1,20 +1,22 @@
-from django.shortcuts import redirect, render,  get_object_or_404
+from django.shortcuts import redirect, render, get_object_or_404
 from . import models
 from customer import models as customer_models
 from django.contrib.auth.decorators import login_required
 import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from cinetpay_sdk.s_d_k import Cinetpay
 from cities_light.models import City
-
 from django.contrib import messages
 from .models import Produit, Favorite, Etablissement, CategorieProduit
 from customer.models import Commande
-
 from django.core.paginator import Paginator
 from django.utils import timezone
 
+# ✅ Import optionnel de Cinetpay
+try:
+    from cinetpay_sdk.s_d_k import Cinetpay
+except ImportError:
+    Cinetpay = None
 
 # Create your views here.
 def shop(request):

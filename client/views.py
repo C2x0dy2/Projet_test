@@ -12,7 +12,13 @@ from .utils import render_to_pdf
 from .utils import qrcode_base64
 from website.models import SiteInfo
 import qrcode
-from playwright.sync_api import sync_playwright
+# ✅ Import optionnel:
+try:
+    from playwright.sync_api import sync_playwright
+    HAS_PLAYWRIGHT = True
+except ImportError:
+    HAS_PLAYWRIGHT = False
+    sync_playwright = None
 import base64
 from io import BytesIO
 
@@ -214,6 +220,22 @@ def invoice_pdf(request, order_id):
     order = get_object_or_404(Commande, id=order_id)
     if not hasattr(request.user, "customer") or order.customer_id != request.user.customer.id:
         return redirect("commande")
+
+    # ✅ Rendre playwright optionnel
+    try:
+        from playwright.sync_api import sync_playwright
+        HAS_PLAYWRIGHT = True
+    except ImportError:
+        HAS_PLAYWRIGHT = False
+        sync_playwright = None
+
+    if not HAS_PLAYWRIGHT:
+        # Fallback: utiliser xhtml2pdf au lieu de playwright
+        return render_to_pdf("receipt.html", {
+            "order_id": order,
+            "produits_commande": order.produit_commande.all(),
+            "logo": request.build_absolute_uri(SiteInfo.objects.latest('date_add').logo.url)
+        })
 
     # 1. Générer le QR code en base64
 
